@@ -1,1871 +1,1020 @@
-
-
-
 <!DOCTYPE html>
-
 <html lang="zh-TW">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>搶救地鼠大作戰</title>
-
 <style>
-
 * { box-sizing: border-box; }
-
 body {
-
     margin: 0;
-
     padding: 25px 12px;
-
     font-family: "Microsoft JhengHei", Arial, sans-serif;
-
     background: #dceefa;
-
     color: #30475b;
-
 }
-
 .screen { display: none; min-height: 95vh; }
-
 .screen.active { display: block; }
-
 .container {
-
     max-width: 1000px;
-
     margin: 0 auto;
-
     background: white;
-
     padding: 28px;
-
     border-radius: 22px;
-
     box-shadow: 0 6px 22px rgba(55, 94, 120, .15);
-
 }
-
 h1 {
-
     color: #326b91;
-
     text-align: center;
-
     font-size: 30px;
-
     margin-top: 8px;
-
 }
-
 h2 {
-
     text-align: center;
-
     color: #426f8d;
-
 }
-
 .subtitle {
-
     text-align: center;
-
     color: #71899a;
-
     font-size: 17px;
-
 }
-
 input {
-
     width: 100%;
-
     max-width: 400px;
-
     display: block;
-
     margin: 12px auto 25px;
-
     padding: 14px;
-
     border: 2px solid #b7cedf;
-
     border-radius: 10px;
-
     font-size: 19px;
-
     text-align: center;
-
 }
-
 button { cursor: pointer; font-family: inherit; }
-
 .level-buttons {
-
     display: flex;
-
     justify-content: center;
-
     gap: 15px;
-
     flex-wrap: wrap;
-
     margin: 25px 0;
-
 }
-
 .level-btn {
-
     width: 190px;
-
     padding: 22px 12px;
-
     border: none;
-
     border-radius: 15px;
-
     background: #75a9ca;
-
     color: white;
-
     font-size: 22px;
-
     font-weight: bold;
-
     transition: .2s;
-
 }
-
 .level-btn:hover { background: #477fa5; }
-
 .level-btn.selected {
-
     background: #326b91;
-
     outline: 4px solid #f2c75c;
-
 }
-
 .primary-btn {
-
     display: block;
-
     margin: 20px auto;
-
     padding: 14px 35px;
-
     border: none;
-
     border-radius: 12px;
-
     background: #e6ad45;
-
     color: white;
-
     font-size: 20px;
-
     font-weight: bold;
-
 }
-
 .primary-btn:hover { background: #cc922b; }
-
 .secondary-btn {
-
     padding: 11px 22px;
-
     margin: 8px;
-
     border: none;
-
     border-radius: 10px;
-
     background: #568db3;
-
     color: white;
-
     font-size: 16px;
-
 }
-
 .danger-btn { background: #c94d4d; }
-
 .small-note {
-
     text-align: center;
-
     color: #758b9b;
-
     font-size: 15px;
-
 }
-
 .section-title {
-
     margin-top: 35px;
-
     border-bottom: 2px solid #dce8f0;
-
     padding-bottom: 10px;
-
     color: #326b91;
-
 }
-
 /* 遊戲版面 */
-
 #gameScreen {
-
     background: #dceefa;
-
     padding: 10px 0 30px;
-
 }
-
 .game-container {
-
     max-width: 850px;
-
     margin: 0 auto;
-
     padding: 25px 22px;
-
     background: white;
-
     border-radius: 22px;
-
     box-shadow: 0 6px 22px rgba(55, 94, 120, .15);
-
     text-align: center;
-
 }
-
 .game-title {
-
     color: #326b91;
-
     font-size: 27px;
-
     font-weight: bold;
-
     margin: 5px 0 18px;
-
 }
-
 .game-top {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
     gap: 10px;
-
     flex-wrap: wrap;
-
     background: #e9f3fa;
-
     border-radius: 12px;
-
     padding: 14px 18px;
-
     margin-bottom: 15px;
-
     font-size: 18px;
-
     font-weight: bold;
-
     color: #426f8d;
-
 }
-
 #countdown {
-
     font-size: 80px;
-
     font-weight: bold;
-
     color: #326b91;
-
     margin: 25px 0;
-
     min-height: 95px;
-
 }
-
 .game-board {
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 17px;
-
     max-width: 620px;
-
     margin: 22px auto;
-
     padding: 22px;
-
     background: #a9d58d;
-
     border: 5px solid #8bbd70;
-
     border-radius: 22px;
-
     box-shadow: inset 0 3px 8px rgba(0,0,0,.08);
-
 }
-
 .hole {
-
     position: relative;
-
     aspect-ratio: 1 / 1;
-
     border-radius: 50%;
-
     background: #4b3429;
-
     border: 8px solid #76a85c;
-
     box-shadow:
-
         inset 0 8px 13px rgba(0,0,0,.4),
-
         0 3px 5px rgba(0,0,0,.12);
-
     overflow: hidden;
-
     padding: 0;
-
     touch-action: manipulation;
-
 }
-
 .hole:active { transform: scale(.97); }
-
 .mole {
-
     position: absolute;
-
     width: 100%;
-
     height: 100%;
-
     left: 0;
-
     bottom: -105%;
-
     transition: bottom .12s ease-out;
-
     display: flex;
-
     align-items: flex-end;
-
     justify-content: center;
-
     pointer-events: none;
-
 }
-
 .mole.show { bottom: -5%; }
-
 .mole svg {
-
     width: 100%;
-
     height: 100%;
-
     overflow: visible;
-
     pointer-events: none;
-
 }
-
 .game-info {
-
     font-size: 19px;
-
     font-weight: bold;
-
     margin: 15px;
-
     color: #426f8d;
-
 }
-
 #feedback {
-
     min-height: 35px;
-
     font-size: 20px;
-
     font-weight: bold;
-
     color: #3e8b58;
-
 }
-
 /* 成績畫面 */
-
 .result-card {
-
     background: #edf5fa;
-
     border-radius: 15px;
-
     padding: 20px;
-
     margin: 20px 0;
-
 }
-
 .result-grid {
-
     display: grid;
-
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-
     gap: 12px;
-
 }
-
 .result-item {
-
     background: white;
-
     border-radius: 12px;
-
     padding: 15px;
-
     text-align: center;
-
 }
-
 .result-item strong {
-
     display: block;
-
     font-size: 25px;
-
     color: #326b91;
-
     margin-top: 8px;
-
 }
-
 .table-wrap {
-
     overflow-x: auto;
-
     margin-top: 15px;
-
 }
-
 table {
-
     width: 100%;
-
     border-collapse: collapse;
-
     min-width: 500px;
-
     font-size: 15px;
-
 }
-
 th, td {
-
     padding: 11px 8px;
-
     border: 1px solid #d7e2e9;
-
     text-align: center;
-
 }
-
 th {
-
     background: #568db3;
-
     color: white;
-
 }
-
 tr:nth-child(even) { background: #f0f6fa; }
-
 @media(max-width: 600px) {
-
     body { padding: 12px 8px; }
-
     .container { padding: 18px 12px; }
-
     .game-container { padding: 18px 10px; }
-
     .game-board {
-
         gap: 10px;
-
         padding: 12px;
-
     }
-
     .hole { border-width: 5px; }
-
     .game-top { font-size: 15px; }
-
 }
-
 </style>
-
 </head>
-
 <body>
 
 <!-- 首頁 -->
-
 <section id="homeScreen" class="screen active">
-
 <div class="container">
-
     <h1>搶救地鼠大作戰</h1>
-
     <p class="subtitle">動態視覺與選擇反應能力訓練</p>
-
     <h2>請輸入受測者姓名或暱稱</h2>
-
     <input id="participantName" type="text" placeholder="請輸入姓名或暱稱">
-
     <h2>請選擇遊戲難度</h2>
-
     <div class="level-buttons">
-
         <button class="level-btn" onclick="selectLevel(0)">
-
             第一關<br><small>初階</small>
-
         </button>
-
         <button class="level-btn" onclick="selectLevel(1)">
-
             第二關<br><small>中階</small>
-
         </button>
-
         <button class="level-btn" onclick="selectLevel(2)">
-
             第三關<br><small>高階</small>
-
         </button>
-
     </div>
-
     <p class="small-note" id="selectedText">尚未選擇關卡</p>
-
     <button class="primary-btn" onclick="startSelectedLevel()">
-
         開始遊戲
-
     </button>
-
     <h2 class="section-title">所有受測者完成紀錄</h2>
-
     <div class="table-wrap">
-
         <table>
-
             <thead>
-
                 <tr>
-
                     <th>受測者</th>
-
                     <th>關卡</th>
-
                     <th>完成時間</th>
-
                     <th>命中數</th>
-
                     <th>正確率</th>
-
                     <th>平均反應時間</th>
-
                 </tr>
-
             </thead>
-
             <tbody id="allSessionsBody"></tbody>
-
         </table>
-
     </div>
-
     <p class="small-note" id="recordCount">目前尚無完成紀錄</p>
-
     <button class="secondary-btn" onclick="exportCSV()">
-
         下載所有受測者 CSV 紀錄
-
     </button>
-
     <button class="secondary-btn danger-btn" onclick="clearRecords()">
-
         清除所有紀錄
-
     </button>
-
 </div>
-
 </section>
 
 <!-- 遊戲畫面 -->
-
 <section id="gameScreen" class="screen">
-
 <div class="game-container">
-
     <div class="game-title">反應訓練遊戲</div>
-
     <div class="game-top">
-
         <span id="gameParticipant"></span>
-
         <span id="gameLevel"></span>
-
         <span id="questionText">目前題數：0 / 20</span>
-
     </div>
-
     <div id="countdown">3</div>
-
     <div class="game-board">
-
         <button class="hole" data-hole="0"><div class="mole"></div></button>
-
         <button class="hole" data-hole="1"><div class="mole"></div></button>
-
         <button class="hole" data-hole="2"><div class="mole"></div></button>
-
         <button class="hole" data-hole="3"><div class="mole"></div></button>
-
         <button class="hole" data-hole="4"><div class="mole"></div></button>
-
         <button class="hole" data-hole="5"><div class="mole"></div></button>
-
         <button class="hole" data-hole="6"><div class="mole"></div></button>
-
         <button class="hole" data-hole="7"><div class="mole"></div></button>
-
         <button class="hole" data-hole="8"><div class="mole"></div></button>
-
     </div>
-
     <div class="game-info" id="gameInfo">請點擊出現的地鼠！</div>
-
     <div id="feedback"></div>
-
 </div>
-
 </section>
 
 <!-- 結果畫面 -->
-
 <section id="resultScreen" class="screen">
-
 <div class="container">
-
     <h1>遊戲完成！</h1>
-
     <h2 id="resultParticipant"></h2>
-
     <h2 id="resultLevel"></h2>
-
     <div class="result-card">
-
         <div class="result-grid">
-
             <div class="result-item">
-
                 命中數
-
                 <strong id="hitCount">0</strong>
-
             </div>
-
             <div class="result-item">
-
                 正確率
-
                 <strong id="accuracy">0%</strong>
-
             </div>
-
             <div class="result-item">
-
                 平均反應時間
-
                 <strong id="averageTime">--</strong>
-
             </div>
-
             <div class="result-item">
-
                 最快反應時間
-
                 <strong id="fastestTime">--</strong>
-
             </div>
-
             <div class="result-item">
-
                 最慢反應時間
-
                 <strong id="slowestTime">--</strong>
-
             </div>
-
             <div class="result-item">
-
                 未命中次數
-
                 <strong id="missCount">0</strong>
-
             </div>
-
             <div class="result-item">
-
                 錯誤點擊次數
-
                 <strong id="wrongCount">0</strong>
-
             </div>
-
         </div>
-
     </div>
-
     <h2 class="section-title">本次遊戲詳細紀錄</h2>
-
     <div class="table-wrap">
-
         <table>
-
             <thead>
-
                 <tr>
-
                     <th>題數</th>
-
                     <th>反應時間（毫秒）</th>
-
                     <th>作答結果</th>
-
                     <th>錯誤點擊次數</th>
-
                 </tr>
-
             </thead>
-
             <tbody id="detailBody"></tbody>
-
         </table>
-
     </div>
-
     <div style="text-align:center;margin-top:25px;">
-
         <button class="secondary-btn" onclick="retryGame()">
-
             再玩一次
-
         </button>
-
         <button class="primary-btn" onclick="goHome()">
-
             返回首頁
-
         </button>
-
     </div>
-
 </div>
-
 </section>
 
 <script>
-
 /* ================================
-
    基本設定
-
 ================================ */
-
 const TOTAL_QUESTIONS = 20;
-
 const STORAGE_KEY = "moleTrainingSessions_v2";
-
 const LEVELS = [
-
     { name: "第一關（初階）", duration: 2500 },
-
     { name: "第二關（中階）", duration: 2000 },
-
     { name: "第三關（高階）", duration: 1300 }
-
 ];
 
 let selectedLevel = null;
-
 let participantName = "";
-
 let currentQuestion = 0;
-
 let currentHole = -1;
-
 let currentStartTime = 0;
-
 let questionTimer = null;
-
 let countdownTimer = null;
-
 let hitCount = 0;
-
 let missCount = 0;
-
 let wrongCount = 0;
-
 let questionRecords = [];
-
 let questionHoles = [];
-
 let currentWrongClicks = 0;
-
 let gameRunning = false;
 
 /* ================================
-
    畫面切換
-
 ================================ */
-
 function showScreen(id) {
-
     document.querySelectorAll(".screen").forEach(screen => {
-
         screen.classList.remove("active");
-
     });
-
     document.getElementById(id).classList.add("active");
-
 }
 
 /* ================================
-
    關卡選擇
-
 ================================ */
-
 function selectLevel(index) {
-
     selectedLevel = index;
-
     document.querySelectorAll(".level-btn").forEach((btn, i) => {
-
         btn.classList.toggle("selected", i === index);
-
     });
-
     document.getElementById("selectedText").textContent =
-
         "目前選擇：" + LEVELS[index].name;
-
 }
 
 function startSelectedLevel() {
-
     participantName =
-
         document.getElementById("participantName").value.trim();
 
     if (!participantName) {
-
         alert("請先輸入受測者姓名或暱稱！");
-
         return;
-
     }
 
     if (selectedLevel === null) {
-
         alert("請先選擇遊戲關卡！");
-
         return;
-
     }
 
     beginGame();
-
 }
 
 /* ================================
-
    遊戲初始化
-
 ================================ */
-
 function beginGame() {
-
     clearTimeout(questionTimer);
-
     clearInterval(countdownTimer);
-
     currentQuestion = 0;
-
     hitCount = 0;
-
     missCount = 0;
-
     wrongCount = 0;
-
     questionRecords = [];
-
     currentWrongClicks = 0;
-
     gameRunning = false;
-
     currentHole = -1;
-
     questionHoles = createBalancedHoles();
 
     document.getElementById("gameParticipant").textContent =
-
         "受測者：" + participantName;
-
     document.getElementById("gameLevel").textContent =
-
         LEVELS[selectedLevel].name;
-
     document.getElementById("questionText").textContent =
-
         "目前題數：0 / 20";
-
     document.getElementById("gameInfo").textContent =
-
         "請點擊出現的地鼠！";
-
     document.getElementById("feedback").textContent = "";
 
     hideAllMoles();
-
     showScreen("gameScreen");
-
     startCountdown();
-
 }
 
 /* ================================
-
    九個洞平均隨機分配
-
 ================================ */
-
 function createBalancedHoles() {
-
     let holes = [];
-
     for (let i = 0; i < 9; i++) {
-
         holes.push(i);
-
         holes.push(i);
-
     }
-
     holes.push(Math.floor(Math.random() * 9));
-
     holes.push(Math.floor(Math.random() * 9));
 
     for (let i = holes.length - 1; i > 0; i--) {
-
         let j = Math.floor(Math.random() * (i + 1));
-
         [holes[i], holes[j]] = [holes[j], holes[i]];
-
     }
-
     return holes;
-
 }
 
 /* ================================
-
    倒數
-
 ================================ */
-
 function startCountdown() {
-
     let count = 3;
-
     const countdown = document.getElementById("countdown");
-
     countdown.style.display = "block";
-
     countdown.textContent = count;
 
     countdownTimer = setInterval(() => {
-
         count--;
-
         if (count > 0) {
-
             countdown.textContent = count;
-
         } else {
-
             clearInterval(countdownTimer);
-
             countdown.textContent = "開始！";
-
             setTimeout(() => {
-
                 countdown.style.display = "none";
-
                 gameRunning = true;
-
                 nextQuestion();
-
             }, 500);
-
         }
-
     }, 1000);
-
 }
 
 /* ================================
-
    地鼠造型
-
 ================================ */
-
 function createMole(level) {
-
     const expressions = [
-
         {
-
             mouth: '<path d="M87 117 Q100 132 113 117" fill="none" stroke="#4b2920" stroke-width="4" stroke-linecap="round"/>',
-
             eyes: '<ellipse cx="78" cy="91" rx="5" ry="7" fill="#241914"/><ellipse cx="122" cy="91" rx="5" ry="7" fill="#241914"/>'
-
         },
-
         {
-
             mouth: '<ellipse cx="100" cy="120" rx="8" ry="10" fill="#54251e"/>',
-
             eyes: '<circle cx="78" cy="91" r="7" fill="#241914"/><circle cx="122" cy="91" r="7" fill="#241914"/>'
-
         },
-
         {
-
             mouth: '<path d="M87 115 Q100 128 113 115" fill="none" stroke="#4b2920" stroke-width="4"/><ellipse cx="101" cy="126" rx="7" ry="9" fill="#e97880"/>',
-
             eyes: '<ellipse cx="78" cy="91" rx="5" ry="7" fill="#241914"/><ellipse cx="122" cy="91" rx="5" ry="7" fill="#241914"/>'
-
         }
-
     ];
 
     const face = expressions[
-
         Math.floor(Math.random() * expressions.length)
-
     ];
 
     let cape = "";
-
     let armor = "";
 
     // 第二關：披風
-
     if (level === 1) {
-
         cape = `
-
             <path d="M48 105 Q15 120 24 180 Q50 168 72 158 L80 112 Z"
-
                   fill="#c9343d" stroke="#8c1e2a" stroke-width="4"/>
-
             <path d="M152 105 Q185 120 176 180 Q150 168 128 158 L120 112 Z"
-
                   fill="#c9343d" stroke="#8c1e2a" stroke-width="4"/>
-
             <path d="M100 36 L112 45 L100 55 L88 45 Z"
-
                   fill="#f6d45c" stroke="#a77a21" stroke-width="2"/>
-
         `;
-
     }
 
     // 第三關：盔甲
-
     if (level === 2) {
-
         armor = `
-
             <path d="M54 130 Q100 112 146 130 L150 175 Q100 192 50 175 Z"
-
                   fill="#aebbc7" stroke="#526574" stroke-width="5"/>
-
             <path d="M100 125 L100 180"
-
                   stroke="#526574" stroke-width="4"/>
-
             <path d="M65 139 L85 139 L85 155 L65 155 Z
-
                      M115 139 L135 139 L135 155 L115 155 Z"
-
                   fill="#dce5ec" stroke="#718392" stroke-width="2"/>
-
             <path d="M82 35 L100 20 L118 35 L115 58 L85 58 Z"
-
                   fill="#aebbc7" stroke="#526574" stroke-width="4"/>
-
             <path d="M100 25 L100 55"
-
                   stroke="#e8eef2" stroke-width="3"/>
-
             <circle cx="100" cy="150" r="8"
-
                     fill="#e7bc47" stroke="#80652d" stroke-width="2"/>
-
         `;
-
     }
 
     return `
-
     <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-
         ${cape}
-
         <!-- 原本耳朵 -->
-
         <ellipse cx="57" cy="64" rx="24" ry="28"
-
                  fill="#9b6548" stroke="#70432f" stroke-width="3"/>
-
         <ellipse cx="143" cy="64" rx="24" ry="28"
-
                  fill="#9b6548" stroke="#70432f" stroke-width="3"/>
-
         <ellipse cx="57" cy="64" rx="12" ry="16" fill="#d99491"/>
-
         <ellipse cx="143" cy="64" rx="12" ry="16" fill="#d99491"/>
-
         <!-- 原本身體 -->
-
         <ellipse cx="100" cy="137" rx="68" ry="72"
-
                  fill="#a87552" stroke="#70432f" stroke-width="4"/>
-
         <!-- 原本臉部 -->
-
         <ellipse cx="100" cy="104" rx="58" ry="55" fill="#bd8a68"/>
-
         <ellipse cx="65" cy="113" rx="12" ry="8" fill="#d9958e" opacity=".65"/>
-
         <ellipse cx="135" cy="113" rx="12" ry="8" fill="#d9958e" opacity=".65"/>
-
         ${face.eyes}
-
         <!-- 鼻子 -->
-
         <ellipse cx="100" cy="108" rx="10" ry="8" fill="#59352d"/>
-
         ${face.mouth}
-
         <!-- 鬍鬚 -->
-
         <g stroke="#593d31" stroke-width="2.5"
-
            fill="none" stroke-linecap="round">
-
             <path d="M70 119 L35 111"/>
-
             <path d="M70 127 L32 130"/>
-
             <path d="M130 119 L165 111"/>
-
             <path d="M130 127 L168 130"/>
-
         </g>
-
         <ellipse cx="100" cy="173" rx="34" ry="25" fill="#e2c4a4"/>
-
         <!-- 盔甲置於原本身體前方 -->
-
         ${armor}
-
     </svg>
-
     `;
-
 }
 
 /* ================================
-
    顯示及隱藏地鼠
-
 ================================ */
-
 function hideAllMoles() {
-
     document.querySelectorAll(".mole").forEach(mole => {
-
         mole.classList.remove("show");
-
         mole.innerHTML = "";
-
     });
-
 }
 
 function showMole(holeIndex) {
-
     hideAllMoles();
-
     const hole = document.querySelector(
-
         `.hole[data-hole="${holeIndex}"]`
-
     );
-
     const mole = hole.querySelector(".mole");
-
     mole.innerHTML = createMole(selectedLevel);
-
     void mole.offsetWidth;
-
     mole.classList.add("show");
-
 }
 
 /* ================================
-
    下一題
-
 ================================ */
-
 function nextQuestion() {
-
     clearTimeout(questionTimer);
 
     if (currentQuestion >= TOTAL_QUESTIONS) {
-
         finishGame();
-
         return;
-
     }
 
     currentQuestion++;
-
     currentWrongClicks = 0;
 
     document.getElementById("questionText").textContent =
-
         `目前題數：${currentQuestion} / ${TOTAL_QUESTIONS}`;
-
     document.getElementById("gameInfo").textContent =
-
         "請點擊地鼠所在的圓形洞口！";
-
     document.getElementById("feedback").textContent = "";
 
     currentHole = questionHoles[currentQuestion - 1];
-
     showMole(currentHole);
-
     currentStartTime = performance.now();
 
     questionTimer = setTimeout(() => {
-
         recordMiss();
-
     }, LEVELS[selectedLevel].duration);
-
 }
 
 /* ================================
-
    點擊判定
-
    點到正確洞口的整個圓形範圍就算命中
-
 ================================ */
-
 document.querySelectorAll(".hole").forEach(hole => {
-
     hole.addEventListener("click", () => {
-
         if (!gameRunning || currentHole === -1) return;
 
         const clickedHole = Number(hole.dataset.hole);
 
         // 點到目前地鼠所在的整個洞口，即算命中
-
         if (clickedHole === currentHole) {
-
             clearTimeout(questionTimer);
 
             const reactionTime = Math.round(
-
                 performance.now() - currentStartTime
-
             );
 
             hitCount++;
-
             questionRecords.push({
-
                 question: currentQuestion,
-
                 reactionTime: reactionTime,
-
                 result: "命中",
-
                 wrongClicks: currentWrongClicks
-
             });
 
             currentHole = -1;
-
             hideAllMoles();
-
             document.getElementById("feedback").textContent =
-
                 "答對了！";
 
             setTimeout(() => {
-
                 nextQuestion();
-
             }, 100);
-
         } else {
-
             currentWrongClicks++;
-
             wrongCount++;
-
             document.getElementById("feedback").textContent =
-
                 "再仔細看看！";
-
         }
-
     });
-
 });
 
 /* ================================
-
    未命中紀錄
-
 ================================ */
-
 function recordMiss() {
-
     if (!gameRunning || currentHole === -1) return;
 
     questionRecords.push({
-
         question: currentQuestion,
-
         reactionTime: null,
-
         result: "未命中",
-
         wrongClicks: currentWrongClicks
-
     });
 
     missCount++;
-
     currentHole = -1;
-
     hideAllMoles();
 
     document.getElementById("feedback").textContent =
-
         "時間到！下一題";
 
     setTimeout(() => {
-
         nextQuestion();
-
     }, 100);
-
 }
 
 /* ================================
-
    遊戲結束及統計
-
 ================================ */
-
 function finishGame() {
-
     gameRunning = false;
-
     clearTimeout(questionTimer);
-
     clearInterval(countdownTimer);
-
     currentHole = -1;
-
     hideAllMoles();
 
     const times = questionRecords
-
         .filter(r => r.reactionTime !== null)
-
         .map(r => r.reactionTime);
 
     const average = times.length
-
         ? Math.round(times.reduce((a, b) => a + b, 0) / times.length)
-
         : null;
 
     const fastest = times.length ? Math.min(...times) : null;
-
     const slowest = times.length ? Math.max(...times) : null;
-
     const accuracy = (hitCount / TOTAL_QUESTIONS * 100).toFixed(1);
 
     const session = {
-
         id: Date.now() + "_" + Math.random().toString(36).slice(2),
-
         name: participantName,
-
         level: LEVELS[selectedLevel].name,
-
         levelIndex: selectedLevel,
-
         date: new Date().toLocaleString("zh-TW"),
-
         hitCount: hitCount,
-
         missCount: missCount,
-
         wrongCount: wrongCount,
-
         accuracy: accuracy,
-
         average: average,
-
         fastest: fastest,
-
         slowest: slowest,
-
         records: questionRecords
-
     };
 
     saveSession(session);
-
     showResult(session);
-
     showScreen("resultScreen");
-
 }
 
 /* ================================
-
    儲存紀錄
-
 ================================ */
-
 function loadRecords() {
-
     try {
-
         const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-
         return Array.isArray(data) ? data : [];
-
     } catch (error) {
-
         return [];
-
     }
-
 }
 
 function saveSession(session) {
-
     const records = loadRecords();
-
     records.push(session);
 
     try {
-
         localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-
     } catch (error) {
-
         alert("瀏覽器儲存空間不足，請先下載 CSV 備份！");
-
     }
-
 }
 
 /* ================================
-
    顯示單次結果
-
 ================================ */
-
 function showResult(session) {
-
     document.getElementById("resultParticipant").textContent =
-
         "受測者：" + session.name;
-
     document.getElementById("resultLevel").textContent =
-
         session.level;
-
     document.getElementById("hitCount").textContent =
-
         session.hitCount + " / 20";
-
     document.getElementById("accuracy").textContent =
-
         session.accuracy + "%";
-
     document.getElementById("averageTime").textContent =
-
         session.average === null ? "--" : session.average + " ms";
-
     document.getElementById("fastestTime").textContent =
-
         session.fastest === null ? "--" : session.fastest + " ms";
-
     document.getElementById("slowestTime").textContent =
-
         session.slowest === null ? "--" : session.slowest + " ms";
-
     document.getElementById("missCount").textContent =
-
         session.missCount;
-
     document.getElementById("wrongCount").textContent =
-
         session.wrongCount;
 
     const tbody = document.getElementById("detailBody");
-
     tbody.innerHTML = "";
 
     session.records.forEach(record => {
-
         const tr = document.createElement("tr");
-
         const values = [
-
             record.question,
-
             record.reactionTime === null ? "--" : record.reactionTime + " ms",
-
             record.result,
-
             record.wrongClicks
-
         ];
 
         values.forEach(value => {
-
             const td = document.createElement("td");
-
             td.textContent = value;
-
             tr.appendChild(td);
-
         });
 
         tbody.appendChild(tr);
-
     });
-
 }
 
 /* ================================
-
    首頁：所有受測者紀錄
-
 ================================ */
-
 function renderAllSessions() {
-
     const records = loadRecords();
-
     const tbody = document.getElementById("allSessionsBody");
-
     tbody.innerHTML = "";
 
     records.slice().reverse().forEach(session => {
-
         const tr = document.createElement("tr");
-
         const values = [
-
             session.name,
-
             session.level,
-
             session.date,
-
             session.hitCount + " / 20",
-
             session.accuracy + "%",
-
             session.average === null ? "--" : session.average + " ms"
-
         ];
 
         values.forEach(value => {
-
             const td = document.createElement("td");
-
             td.textContent = value;
-
             tr.appendChild(td);
-
         });
 
         tbody.appendChild(tr);
-
     });
 
     document.getElementById("recordCount").textContent =
-
         records.length
-
             ? `目前共有 ${records.length} 筆完成紀錄`
-
             : "目前尚無完成紀錄";
-
 }
 
 /* ================================
-
    CSV 匯出
-
    不包含地鼠洞位
-
 ================================ */
-
 function exportCSV() {
-
     const sessions = loadRecords();
 
     if (!sessions.length) {
-
         alert("目前沒有可下載的紀錄！");
-
         return;
-
     }
 
     const rows = [];
 
     rows.push([
-
         "受測者姓名",
-
         "關卡",
-
         "完成時間",
-
         "題數",
-
         "反應時間(ms)",
-
         "作答結果",
-
         "錯誤點擊次數",
-
         "總命中數",
-
         "未命中次數",
-
         "總錯誤點擊次數",
-
         "正確率",
-
         "平均反應時間(ms)"
-
     ]);
 
     sessions.forEach(session => {
-
         session.records.forEach(record => {
-
             rows.push([
-
                 session.name,
-
                 session.level,
-
                 session.date,
-
                 record.question,
-
                 record.reactionTime === null ? "" : record.reactionTime,
-
                 record.result,
-
                 record.wrongClicks,
-
                 session.hitCount,
-
                 session.missCount,
-
                 session.wrongCount,
-
                 session.accuracy,
-
                 session.average === null ? "" : session.average
-
             ]);
-
         });
-
     });
 
     const csvContent = "\uFEFF" +
-
         rows.map(row =>
-
             row.map(value =>
-
                 `"${String(value).replace(/"/g, '""')}"`
-
             ).join(",")
-
         ).join("\n");
 
     const blob = new Blob(
-
         [csvContent],
-
         { type: "text/csv;charset=utf-8;" }
-
     );
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
-
     link.href = url;
-
     link.download = "所有受測者打地鼠遊戲紀錄.csv";
-
     document.body.appendChild(link);
-
     link.click();
-
     document.body.removeChild(link);
-
     URL.revokeObjectURL(url);
-
 }
 
 /* ================================
-
-   清除紀錄
-
+   清除紀錄（密碼保護）
 ================================ */
-
 function clearRecords() {
+    const password = prompt("請輸入清除紀錄密碼：");
+
+    // 按下取消時，不進行任何動作
+    if (password === null) return;
+
+    // 密碼錯誤，不清除紀錄
+    if (password !== "4321") {
+        alert("密碼錯誤，無法清除紀錄！");
+        return;
+    }
 
     const confirmClear = confirm(
-
-        "確定要清除所有受測者的遊戲紀錄嗎？此操作無法復原！"
-
+        "密碼正確！確定要清除所有受測者的遊戲紀錄嗎？此操作無法復原！"
     );
 
     if (!confirmClear) return;
 
     localStorage.removeItem(STORAGE_KEY);
-
     renderAllSessions();
-
     alert("所有紀錄已清除！");
-
 }
 
 /* ================================
-
    再玩一次 / 返回首頁
-
 ================================ */
-
 function retryGame() {
-
     beginGame();
-
 }
 
 function goHome() {
-
     clearTimeout(questionTimer);
-
     clearInterval(countdownTimer);
-
     gameRunning = false;
-
     currentHole = -1;
-
     hideAllMoles();
-
     renderAllSessions();
-
     showScreen("homeScreen");
-
 }
 
 /* ================================
-
    網頁載入
-
 ================================ */
-
 renderAllSessions();
-
 </script>
-
 </body>
-
 </html>
-
-
-
-
-
